@@ -1,0 +1,25 @@
+{
+  "name": "@kridai/sdk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/kridai-ads.js",
+  "module": "./dist/kridai-ads.js",
+  "types": "./dist/kridai-ads.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/kridai-ads.js",
+      "types": "./dist/kridai-ads.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  }
+}

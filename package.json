@@ -1,0 +1,27 @@
+{
+  "name": "kridai-ads-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter \"./apps/*\" dev",
+    "dev:admin": "pnpm --filter @kridai/admin-dashboard dev",
+    "dev:advertiser": "pnpm --filter @kridai/advertiser-dashboard dev",
+    "dev:publisher": "pnpm --filter @kridai/publisher-dashboard dev",
+    "build": "pnpm -r --filter \"./apps/*\" --filter @kridai/sdk build",
+    "build:admin": "pnpm --filter @kridai/admin-dashboard build",
+    "build:advertiser": "pnpm --filter @kridai/advertiser-dashboard build",
+    "build:publisher": "pnpm --filter @kridai/publisher-dashboard build",
+    "build:sdk": "pnpm --filter @kridai/sdk build",
+    "lint": "pnpm -r lint",
+    "clean": "pnpm -r exec rm -rf dist node_modules .turbo",
+    "typecheck": "pnpm -r --parallel typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}

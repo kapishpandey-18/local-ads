@@ -1,0 +1,310 @@
+/* Font imports - must come before @tailwind directives */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+  
+  /* Theme tokens */
+  --color-background: #030712;
+  --color-surface: #0f172a;
+  --color-surface-raised: #1e293b;
+  --color-brand: #6366f1;
+  --color-brand-light: #818cf8;
+  --color-accent: #8b5cf6;
+  
+  /* Glass effect tokens */
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(15, 23, 42, 0.8);
+  --glass-highlight: rgba(255, 255, 255, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+/* Hide scrollbar for Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.5) transparent;
+}
+
+/* ============================================
+   COMPONENT CLASSES
+   ============================================ */
+
+/* Glass card style */
+@layer components {
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl;
+    @apply border border-white/[0.08];
+    @apply bg-gradient-to-br from-slate-900/80 via-slate-900/60 to-slate-950/80;
+    @apply shadow-xl shadow-black/20;
+    @apply backdrop-blur-xl;
+  }
+  
+  .glass-card::before {
+    content: '';
+    @apply absolute inset-x-0 top-0 h-px;
+    @apply bg-gradient-to-r from-transparent via-white/20 to-transparent;
+  }
+
+  /* Input styles */
+  .input-premium {
+    @apply w-full rounded-xl;
+    @apply border border-white/[0.08] bg-slate-900/50;
+    @apply px-4 py-3 text-white;
+    @apply placeholder-slate-500;
+    @apply transition-all duration-200;
+    @apply focus:border-indigo-500/50 focus:outline-none focus:ring-2 focus:ring-indigo-500/20;
+  }
+  
+  .input-premium:hover:not(:focus) {
+    @apply border-white/[0.12];
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply rounded-xl px-5 py-3;
+    @apply bg-gradient-to-r from-indigo-500 to-violet-500;
+    @apply font-semibold text-white;
+    @apply shadow-lg shadow-indigo-500/30;
+    @apply transition-all duration-200;
+    @apply hover:shadow-xl hover:shadow-indigo-500/40;
+    @apply hover:from-indigo-400 hover:to-violet-400;
+    @apply active:scale-[0.98];
+    @apply disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply rounded-xl px-5 py-3;
+    @apply border border-white/[0.08] bg-white/[0.02];
+    @apply font-semibold text-white;
+    @apply transition-all duration-200;
+    @apply hover:border-white/[0.15] hover:bg-white/[0.05];
+    @apply active:scale-[0.98];
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply rounded-xl px-4 py-2;
+    @apply font-medium text-slate-400;
+    @apply transition-all duration-200;
+    @apply hover:bg-white/[0.04] hover:text-white;
+    @apply active:scale-[0.98];
+  }
+
+  /* Label styles */
+  .label {
+    @apply mb-2 block text-sm font-medium text-slate-300;
+  }
+
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400;
+    @apply bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-brand {
+    @apply bg-gradient-to-r from-indigo-400 to-cyan-400;
+    @apply bg-clip-text text-transparent;
+  }
+
+  /* Section header */
+  .section-header {
+    @apply mb-6;
+  }
+  
+  .section-header h2 {
+    @apply text-xl font-semibold text-white;
+  }
+  
+  .section-header p {
+    @apply mt-1 text-sm text-slate-400;
+  }
+
+  /* Code block */
+  .code-block {
+    @apply overflow-auto rounded-xl;
+    @apply border border-white/[0.08] bg-slate-950;
+    @apply p-4 text-sm;
+    @apply font-mono text-emerald-400;
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* Stagger animation delays for lists */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+
+/* ============================================
+   FOCUS & ACCESSIBILITY
+   ============================================ */
+
+/* Better focus visible styles */
+:focus-visible {
+  outline: 2px solid rgba(99, 102, 241, 0.5);
+  outline-offset: 2px;
+}
+
+/* Remove default focus ring where we use custom */
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* Selection colors */
+::selection {
+  background-color: rgba(99, 102, 241, 0.3);
+  color: #fff;
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+
+/* Gradient backgrounds */
+.bg-gradient-mesh {
+  background: 
+    radial-gradient(ellipse at 0% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 100%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+    linear-gradient(180deg, #030712 0%, #0f172a 100%);
+}
+
+.bg-gradient-subtle {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+}
+
+/* Noise texture (for subtle grain effect) */
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.015;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Glow effects */
+.glow-indigo {
+  box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.4);
+}
+
+.glow-violet {
+  box-shadow: 0 0 40px -10px rgba(139, 92, 246, 0.4);
+}
+
+/* Border glow on hover */
+.border-glow {
+  position: relative;
+}
+
+.border-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.3));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.border-glow:hover::before {
+  opacity: 1;
+}
